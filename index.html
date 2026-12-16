@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Bubu Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Bubu Inventory home">
+        <span class="brand-mark">b<span>.</span></span>
+        <span class="brand-name">bubu<span>inventory</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="inventory"><span class="nav-icon">▤</span>Inventory</button>
+        <button class="nav-link" data-view="sales"><span class="nav-icon">↗</span>Sales</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✳</span>
+          <strong>A little tip</strong>
+          <p>Keep your stock up to date to get the clearest picture of your profits.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">B</div>
+          <div class="profile-copy"><strong>Bubu Store</strong><span>Store owner</span></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="today" id="today-label"></span>
+          <span class="topbar-divider"></span>
+          <span class="status-dot"></span><span class="saved-label">Saved on this device</span>
+        </div>
+      </header>
+      <section id="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="modal">
+    <form id="product-form" novalidate>
+      <div class="modal-heading">
+        <div><span class="eyebrow">YOUR CATALOG</span><h2 id="product-dialog-title">Add a product</h2></div>
+        <button class="close-button" type="button" data-close="product-dialog" aria-label="Close">×</button>
+      </div>
+      <input type="hidden" name="id">
+      <label class="field-label" for="product-name">Product name</label>
+      <input id="product-name" name="name" class="text-input" maxlength="80" placeholder="e.g. Handmade tote bag" required>
+      <div class="form-row">
+        <div><label class="field-label" for="product-category">Category</label><input id="product-category" name="category" class="text-input" maxlength="40" placeholder="e.g. Accessories"></div>
+        <div><label class="field-label" for="product-sku">SKU <span class="optional">(optional)</span></label><input id="product-sku" name="sku" class="text-input" maxlength="30" placeholder="e.g. BAG-001"></div>
+      </div>
+      <div class="form-row">
+        <div><label class="field-label" for="product-cost">Cost price <span class="currency-note">(₦)</span></label><input id="product-cost" name="cost" class="text-input" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+        <div><label class="field-label" for="product-price">Selling price <span class="currency-note">(₦)</span></label><input id="product-price" name="price" class="text-input" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+      </div>
+      <div><label class="field-label" for="product-stock">Starting stock</label><input id="product-stock" name="stock" class="text-input" type="number" min="0" step="1" placeholder="0" required></div>
+      <p class="form-error" id="product-error" role="alert"></p>
+      <div class="modal-actions"><button class="button button-quiet" type="button" data-close="product-dialog">Cancel</button><button class="button button-primary" type="submit">Save product <span>↗</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="sale-dialog" class="modal modal-small">
+    <form id="sale-form" novalidate>
+      <div class="modal-heading">
+        <div><span class="eyebrow">RECORD A SALE</span><h2>Nice one!</h2></div>
+        <button class="close-button" type="button" data-close="sale-dialog" aria-label="Close">×</button>
+      </div>
+      <label class="field-label" for="sale-product">Product</label>
+      <select id="sale-product" name="productId" class="text-input" required></select>
+      <div class="sale-preview" id="sale-preview"></div>
+      <label class="field-label" for="sale-quantity">Quantity sold</label>
+      <input id="sale-quantity" name="quantity" class="text-input" type="number" min="1" step="1" value="1" required>
+      <p class="form-error" id="sale-error" role="alert"></p>
+      <div class="modal-actions"><button class="button button-quiet" type="button" data-close="sale-dialog">Cancel</button><button class="button button-primary" type="submit">Save sale <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
